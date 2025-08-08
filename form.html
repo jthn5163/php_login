@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORM</title>
+</head>
+<body>
+  
+  <form action="form.html" id="userForm">
+    <input type="text" placeholder="Name...." name="name" id="name">
+    <br><br>
+    <input type="email" name="email" id="email" placeholder="email....">
+    <br><br>
+    <input type="password" name="password" id="password" placeholder="password....">
+    <br><br>
+    <input type="submit">
+  </form>
+
+  <div id="output"></div>
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<script>
+  $('#userForm').on('submit',function(e){
+    e.preventDefault();
+
+    let name = $('#name').val();
+    let email = $('#email').val();
+    let password = $('#password').val();
+
+    let formData = {
+      name : name,
+      email : email,
+      password : password
+    }
+
+    $.ajax({
+       url:'form.php',
+       type: 'POST',
+       data: formData,
+       dataType:'json',
+       success: function(response){
+          console.log(response);
+          
+          
+
+       },
+       error:function(xhr,status,error){
+          $('#output').html(`<div>ERROR ${error}</div>`)
+       }
+
+    });
+  })
+</script>
+</html>
